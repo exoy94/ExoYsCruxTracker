@@ -30,6 +30,25 @@ local function Debug(str)
   LibExoY.Print(str, {"ECT", "green"}, SV.g.showDebug)  
 end
 
+--[[ -------------------------------------- ]]
+--[[ -- Compatibility Solution for Fonts -- ]]
+--[[ -------------------------------------- ]]
+
+local fonts = {
+  [1] = "Univers57",
+  [2] = "Univers67", 
+  [3] = "ProseAntique",
+  [4] = "Handwritten",
+  [5] = "StoneTablet",
+  [6] = "FuturaLight",
+  [7] = "FuturaMedium",
+  [8] = "FuturaBold",
+}
+
+local function GetFontList() 
+  return ZO_ShallowTableCopy( fonts )
+end
+
 --[[ ---------------- ]]
 --[[ -- Visibility -- ]]
 --[[ ---------------- ]]
@@ -530,11 +549,11 @@ local isShowing = false
     
     --- label 
     local fontData = {
-      font = LibExoY.GetFontList()[SV.p.numeric.font], 
+      font = GetFontList()[SV.p.numeric.font], 
       size = SV.p.numeric.size, 
       outline = 2, 
     }
-    label:SetFont( LibExoY.GetFont(fontData) ) 
+    label:SetFont( LibExoY.GetFont(fontData.size, fontData.font) ) 
 
     --- background
     back:SetHidden(not SV.p.numeric.design.iconEnabled)
@@ -590,10 +609,10 @@ local function GetNumericTrackerMenuControls()
   table.insert( controls, {
     type = "dropdown", 
     name = ECT_SETTING_FONT, 
-    choices = LibExoY.GetFontList(), 
-    getFunc = function() return LibExoY.GetFontList()[SV.p.numeric.font] end, 
+    choices = GetFontList(), 
+    getFunc = function() return GetFontList()[SV.p.numeric.font] end, 
     setFunc = function( selection ) 
-      for idx, font in ipairs(LibExoY.GetFontList() ) do 
+      for idx, font in ipairs(GetFontList() ) do 
         if selection == font then 
           SV.p.numeric.font = idx
           break 
@@ -843,11 +862,11 @@ local isShowing = false
     
     --- label 
     local fontData = {
-      font = LibExoY.GetFontList()[SV.p.timer.font], 
+      font = GetFontList()[SV.p.timer.font], 
       size = SV.p.timer.size, 
       outline = 2, 
     }
-    label:SetFont( LibExoY.GetFont(fontData) ) 
+    label:SetFont( LibExoY.GetFont(fontData.size, fontData.font) ) 
     label:SetColor( unpack(SV.p.timer.colorLong) )
 
     --- background
@@ -911,10 +930,10 @@ local function GetCruxTimerMenuControls()
   table.insert( controls, {
     type = "dropdown", 
     name = ECT_SETTING_FONT, 
-    choices = LibExoY.GetFontList(), 
-    getFunc = function() return LibExoY.GetFontList()[SV.p.timer.font] end, 
+    choices = GetFontList(), 
+    getFunc = function() return GetFontList()[SV.p.timer.font] end, 
     setFunc = function( selection ) 
-      for idx, font in ipairs(LibExoY.GetFontList() ) do 
+      for idx, font in ipairs(GetFontList() ) do 
         if selection == font then 
           SV.p.timer.font = idx
           break 
@@ -1188,11 +1207,11 @@ local isShowing = false
     
     --- label 
     local fontData = {
-      font = LibExoY.GetFontList()[SV.p.spattering.font], 
+      font = GetFontList()[SV.p.spattering.font], 
       size = SV.p.spattering.size, 
       outline = 2, 
     }
-    label:SetFont( LibExoY.GetFont(fontData) ) 
+    label:SetFont( LibExoY.GetFont(fontData.size, fontData.font) ) 
     label:SetColor( unpack(SV.p.spattering.colorLong) )
 
     --- background
@@ -1330,10 +1349,10 @@ local function GetSpatteringTrackerMenuControls()
   table.insert( controls, {
     type = "dropdown", 
     name = ECT_SETTING_FONT, 
-    choices = LibExoY.GetFontList(), 
-    getFunc = function() return LibExoY.GetFontList()[SV.p.spattering.font] end, 
+    choices = GetFontList(), 
+    getFunc = function() return GetFontList()[SV.p.spattering.font] end, 
     setFunc = function( selection ) 
-      for idx, font in ipairs(LibExoY.GetFontList() ) do 
+      for idx, font in ipairs(GetFontList() ) do 
         if selection == font then 
           SV.p.spattering.font = idx
           break 
@@ -1586,11 +1605,11 @@ local isShowing = false
     
     --- label 
     local fontData = {
-      font = LibExoY.GetFontList()[SV.p.fateRealigned.font], 
+      font = GetFontList()[SV.p.fateRealigned.font], 
       size = SV.p.fateRealigned.size, 
       outline = 2, 
     }
-    label:SetFont( LibExoY.GetFont(fontData) ) 
+    label:SetFont( LibExoY.GetFont(fontData.size, fontData.font) ) 
     label:SetColor( unpack(SV.p.fateRealigned.colorLong) )
 
     --- background
@@ -1675,10 +1694,10 @@ local function GetFateRealignedTrackerMenuControls()
   table.insert( controls, {
     type = "dropdown", 
     name = ECT_SETTING_FONT, 
-    choices = LibExoY.GetFontList(), 
-    getFunc = function() return LibExoY.GetFontList()[SV.p.fateRealigned.font] end, 
+    choices = GetFontList(), 
+    getFunc = function() return GetFontList()[SV.p.fateRealigned.font] end, 
     setFunc = function( selection ) 
-      for idx, font in ipairs(LibExoY.GetFontList() ) do 
+      for idx, font in ipairs(GetFontList() ) do 
         if selection == font then 
           SV.p.fateRealigned.font = idx
           break 
