@@ -2054,9 +2054,8 @@ local function Initialize()
       StartTrackingFateRealigned()
     end
   end
-  
-  LibExoY.RegisterCombatStart( function() SetVisibility() end )
-  LibExoY.RegisterCombatEnd( function() SetVisibility() end )
+  LibExoY.RegisterForEvent("CombatStart", "ExoYsCruxTracker", SetVisibility )
+  LibExoY.RegisterForEvent("CombatEnd", "ExoYsCruxTracker", SetVisibility )
   EM:RegisterForEvent(idECT.."PlayerActivated", EVENT_PLAYER_ACTIVATED, function() 
       CheckSkillLines() 
       EM:UnregisterForEvent( idECT.."PlayerActivated", EVENT_PLAYER_ACTIVATED )
